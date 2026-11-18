@@ -77,7 +77,7 @@ def download_file(urls: List[str], dest_path: str):
         t0 = time.time()
         try:
             with requests.get(url, stream=True, headers=headers, timeout=180) as r:
-                if r.status_code in (404, 500):
+                if r.status_code in (403, 404, 429, 500):
                     logger.warning(f"Source worker returned HTTP {r.status_code}: {r.text[:120]}, trying next worker domain...")
                     last_err = f"HTTP {r.status_code}: {r.text[:120]}"
                     continue
