@@ -226,6 +226,9 @@ def main():
             except Exception as e:
                 logger.error(f"Slot {i+1}/{total_accounts} failed: {str(e)[:120]}")
 
+            if i < total_accounts - 1:
+                time.sleep(5)
+
         if not uploaded_copies:
             raise Exception("Upload failed across all provided Google Photos accounts.")
 
