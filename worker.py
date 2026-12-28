@@ -30,6 +30,7 @@ if DOWNLOAD_URL and DOWNLOAD_URL not in DOWNLOAD_URLS:
     DOWNLOAD_URLS.insert(0, DOWNLOAD_URL)
 
 ACCOUNTS = payload.get("accounts") or []
+BATCH_LABEL = payload.get("batch_label") or ""
 CALLBACK_URL = payload.get("callback_url") or os.environ.get("CALLBACK_URL", "")
 if not CALLBACK_URL or "mhbcloud.xyz" in CALLBACK_URL:
     CALLBACK_URL = "https://new.driveshare.top/api/instant/callback"
@@ -42,6 +43,7 @@ def send_callback(status: str, progress: int = 0, step: str = "", instant_url: s
     cb_data = {
         "task_id": TASK_ID,
         "unique_id": UNIQUE_ID,
+        "batch_label": BATCH_LABEL,
         "status": status,
         "progress": progress,
         "step": step,
